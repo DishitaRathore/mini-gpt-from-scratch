@@ -20,3 +20,10 @@ Tiny Shakespeare
 - Residual connections
 - AdamW optimization
 - Autoregressive text generation
+
+## Training Results
+
+The model was trained for 5,000 iterations on the Tiny Shakespeare
+dataset using Apple Silicon MPS acceleration.
+
+![Training and validation loss](results/loss_curve.png)
