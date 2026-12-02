@@ -1,3 +1,4 @@
+from model import GPTLanguageModel
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
@@ -189,7 +190,7 @@ class BigramLanguageModel(nn.Module):
             idx = torch.cat((idx, idx_next), dim=1) # (B, T+1)
         return idx
 
-model = BigramLanguageModel()
+model = GPTLanguageModel(vocab_size)
 m = model.to(device)
 # print the number of parameters in the model
 print(sum(p.numel() for p in m.parameters())/1e6, 'M parameters')
