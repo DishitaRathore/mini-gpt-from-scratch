@@ -15,11 +15,7 @@ else:
     device = 'cpu'
 print("Device:", device)
 eval_iters = 200
-n_embd = 64
-n_head = 4
-n_layer = 4
-dropout = 0.0
-# ------------
+
 train_losses = []
 val_losses = []
 steps = []
@@ -105,11 +101,7 @@ for iter in range(max_iters):
 
 # Save the trained model AFTER training is finished
 torch.save(model.state_dict(), "mini_gpt_base.pt")
-print("Model saved to mini_gpt.pt")
-
-# generate from the model
-context = torch.zeros((1, 1), dtype=torch.long, device=device)
-print(decode(m.generate(context, max_new_tokens=2000)[0].tolist()))
+print("Model saved to mini_gpt_base.pt")
 
 
 import matplotlib.pyplot as plt
