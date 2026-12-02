@@ -69,21 +69,15 @@ Each Transformer block contains:
 
 Scaled dot-product attention is implemented as:
 
-$$
-\text{Attention}(Q,K,V)
-=
-\text{softmax}\left(
-\frac{QK^T}{\sqrt{d_k}} + M
-\right)V
-$$
+$$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left(\frac{QK^T}{\sqrt{d_k}}+M\right)V$$
 
 Where:
 
-- Q represents Query vectors.
-- K represents Key vectors.
-- V represents Value vectors.
-- d_k represents the attention head dimension.
-- M represents the causal attention mask.
+- $Q$ represents Query vectors.
+- $K$ represents Key vectors.
+- $V$ represents Value vectors.
+- $d_k$ represents the attention head dimension.
+- $M$ represents the causal attention mask.
 
 The causal mask prevents tokens from attending to future
 positions during training and generation.
