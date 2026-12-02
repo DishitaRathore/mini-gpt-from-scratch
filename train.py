@@ -22,6 +22,9 @@ n_head = 4
 n_layer = 4
 dropout = 0.0
 # ------------
+train_losses = []
+val_losses = []
+steps = []
 
 torch.manual_seed(1337)
 
@@ -203,7 +206,16 @@ for iter in range(max_iters):
     # every once in a while evaluate the loss on train and val sets
     if iter % eval_interval == 0 or iter == max_iters - 1:
         losses = estimate_loss()
-        print(f"step {iter}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
+
+        train_losses.append(losses['train'].item())
+        val_losses.append(losses['val'].item())
+        steps.append(iter)
+
+        print(
+            f"step {iter}: "
+            f"train loss {losses['train']:.4f}, "
+            f"val loss {losses['val']:.4f}"
+        )
 
     # sample a batch of data
     xb, yb = get_batch('train')
@@ -221,3 +233,21 @@ print("Model saved to mini_gpt.pt")
 # generate from the model
 context = torch.zeros((1, 1), dtype=torch.long, device=device)
 print(decode(m.generate(context, max_new_tokens=2000)[0].tolist()))
+
+
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(8, 5))
+
+plt.plot(steps, train_losses, label="Train Loss")
+plt.plot(steps, val_losses, label="Validation Loss")
+
+plt.xlabel("Iterations")
+plt.ylabel("Loss")
+plt.title("MiniGPT Training and Validation Loss")
+
+plt.legend()
+plt.grid(True)
+
+plt.savefig("loss_curve.png", dpi=150)
+plt.show()
